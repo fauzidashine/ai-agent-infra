@@ -1,0 +1,69 @@
+{
+  "combos": {
+    "free_smart_fallback": {
+      "description": "Free tier smart routing with multi-provider fallback",
+      "models": [
+        {
+          "provider": "nvidia_nim",
+          "model": "minimaxai/minimax-m2.7",
+          "priority": 1,
+          "max_tokens": 8192
+        },
+        {
+          "provider": "kiro",
+          "model": "claude-sonnet-4.5",
+          "priority": 2,
+          "max_tokens": 16384
+        },
+        {
+          "provider": "openrouter",
+          "model": "deepseek/deepseek-chat-v3",
+          "priority": 3,
+          "max_tokens": 8192
+        }
+      ],
+      "fallback_strategy": "sequential",
+      "retry_on": [429, 503, 529],
+      "timeout_ms": 60000
+    },
+    "mimo_reasoning": {
+      "description": "Xiaomi MiMo V2.5 for reasoning-heavy tasks (planned)",
+      "models": [
+        {
+          "provider": "xiaomi_mimo",
+          "model": "MiMo-V2.5-Reasoning",
+          "priority": 1,
+          "max_tokens": 32768
+        },
+        {
+          "provider": "nvidia_nim",
+          "model": "deepseek-r1",
+          "priority": 2,
+          "max_tokens": 16384
+        }
+      ],
+      "fallback_strategy": "sequential",
+      "retry_on": [429, 503],
+      "timeout_ms": 120000
+    }
+  },
+  "providers": {
+    "nvidia_nim": {
+      "base_url": "https://integrate.api.nvidia.com/v1",
+      "key_env": "NVIDIA_API_KEY"
+    },
+    "kiro": {
+      "base_url": "https://api.kiro.dev/v1",
+      "key_env": "KIRO_API_KEY"
+    },
+    "openrouter": {
+      "base_url": "https://openrouter.ai/api/v1",
+      "key_env": "OPENROUTER_API_KEY"
+    },
+    "xiaomi_mimo": {
+      "base_url": "https://api.xiaomimimo.com/v1",
+      "key_env": "XIAOMI_API_KEY",
+      "status": "pending_integration"
+    }
+  }
+}
